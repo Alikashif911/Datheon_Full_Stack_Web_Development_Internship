@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Daybook — a task manager and productivity tracker. Full CRUD, categories, due dates, filters and search, persisted to browser localStorage." />
+  <title>Daybook — Task Manager &amp; Productivity Tracker</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('daybook-theme');
+        var sys = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', saved || sys);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#list">Skip to the task list</a>
+
+  <header class="top">
+    <div class="top__inner">
+      <div class="top__brand">
+        <h1 class="top__title">Daybook</h1>
+        <p class="top__sub" id="todayLine">—</p>
+      </div>
+      <button class="theme" id="themeBtn" type="button" aria-pressed="false">
+        <span class="theme__dot" aria-hidden="true"></span>
+        <span class="theme__label" id="themeLabel">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ============ COMPOSE ============ -->
+    <section class="compose" aria-labelledby="composeHead">
+      <h2 class="sr-only" id="composeHead">Add a task</h2>
+      <form class="compose__form" id="composeForm" novalidate>
+        <div class="compose__main">
+          <label class="sr-only" for="title">Task</label>
+          <input class="compose__input" id="title" name="title" type="text"
+                 placeholder="What needs doing?" autocomplete="off" required />
+        </div>
+
+        <div class="compose__meta">
+          <div class="field">
+            <label for="category">Category</label>
+            <select id="category" name="category">
+              <option value="Work">Work</option>
+              <option value="Personal">Personal</option>
+              <option value="Study">Study</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="due">Due</label>
+            <input id="due" name="due" type="date" />
+          </div>
+
+          <button class="btn" type="submit" id="addBtn">
+            Add task
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+      </form>
+      <p class="compose__hint">Press <kbd>Enter</kbd> to add · <kbd>/</kbd> to search</p>
+    </section>
+
+    <!-- ============ CONTROLS ============ -->
+    <section class="controls" aria-label="Filters and search">
+      <div class="filters" role="group" aria-label="Filter by status">
+        <button class="filter is-on" type="button" data-filter="all" aria-pressed="true">
+          All <span class="filter__n" id="nAll">0</span>
+        </button>
+        <button class="filter" type="button" data-filter="active" aria-pressed="false">
+          Active <span class="filter__n" id="nActive">0</span>
+        </button>
+        <button class="filter" type="button" data-filter="completed" aria-pressed="false">
+          Completed <span class="filter__n" id="nDone">0</span>
+        </button>
+      </div>
+
+      <div class="search">
+        <label class="sr-only" for="search">Search tasks</label>
+        <input id="search" type="search" placeholder="Search…" autocomplete="off" />
+      </div>
+    </section>
+
+    <!-- ============ PROGRESS ============ -->
+    <section class="progress" aria-label="Progress">
+      <div class="progress__bar"><span class="progress__fill" id="progFill"></span></div>
+      <p class="progress__text" id="progText">Nothing logged yet.</p>
+    </section>
+
+    <!-- ============ LIST ============ -->
+    <section id="list" aria-labelledby="listHead">
+      <h2 class="sr-only" id="listHead">Tasks</h2>
+      <ol class="list" id="taskList" aria-live="polite"></ol>
+      <div class="empty" id="empty" hidden>
+        <p class="empty__line" id="emptyLine"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <p>Daybook — stored in your browser, nowhere else. No account, no server.</p>
+    <button class="foot__clear" id="clearDone" type="button">Clear completely</button>
+  </footer>
+
+  <!-- ============ UNDO TOAST ============ -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span class="toast__text" id="toastText"></span>
+    <button class="toast__undo" id="undoBtn" type="button">Undo</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
