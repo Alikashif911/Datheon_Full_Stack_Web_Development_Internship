@@ -3,14 +3,14 @@
   --ink: #2A3530;
   --ink-rgb: 42, 53, 48;
   --navy: #1E2B25;
-  --gold: #6B8F71;
-  --gold-rgb: 107, 143, 113;
+  --gold: #4E6B54;
+  --gold-rgb: 78, 107, 84;
   --gold-light: #8FBF7F;
-  --gold-soft: rgba(107,143,113,0.15);
+  --gold-soft: rgba(78,107,84,0.15);
   --cream: #EDE8DA;
   --cream-deep: #E2DCCC;
   --paper: #F5F2E8;
-  --sage: #6B8F71;
+  --sage: #4E6B54;
 
   /* The dark band (desk section + footer) keeps its own pair so it stays
      dark in both themes instead of inverting with everything else. */
@@ -248,7 +248,7 @@ input,select,textarea { font-family: inherit; }
   display: grid; place-items: center;
   font-family: var(--f-mono);
   font-size: 9px;
-  color: rgba(var(--ink-rgb), 0.55);
+  color: rgba(var(--ink-rgb), 0.78);
   transition: all 0.4s var(--e-out);
   pointer-events: none;
 }
@@ -382,7 +382,7 @@ body[data-rail-theme="dark"] .rail__chain { background: rgba(var(--on-band-rgb),
   font-size: 0.7rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(var(--ink-rgb), 0.5);
+  color: rgba(var(--ink-rgb), 0.78);
 }
 .hero__scroll-line {
   width: 1px; height: 40px;
@@ -448,7 +448,7 @@ body[data-rail-theme="dark"] .rail__chain { background: rgba(var(--on-band-rgb),
   font-size: 0.78rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(var(--ink-rgb), 0.55);
+  color: rgba(var(--ink-rgb), 0.78);
 }
 .about__stack-row dd {
   font-family: var(--f-display);
@@ -653,7 +653,7 @@ body[data-rail-theme="dark"] .rail__chain { background: rgba(var(--on-band-rgb),
   font-size: 0.8rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(var(--ink-rgb), 0.5);
+  color: rgba(var(--ink-rgb), 0.78);
 }
 .enroll__socials a { color: rgba(var(--ink-rgb), 0.7); transition: color 0.3s; }
 .enroll__socials a:hover { color: var(--ink); }
@@ -905,7 +905,7 @@ body[data-rail-theme="dark"] .rail__node rect { stroke:rgba(var(--on-band-rgb),0
 }
 .card__kind {
   display:block;font-family:var(--f-mono);font-size:0.58rem;letter-spacing:0.14em;
-  text-transform:uppercase;color:rgba(var(--ink-rgb),0.5);margin-bottom:0.6rem;
+  text-transform:uppercase;color:rgba(var(--ink-rgb), 0.78);margin-bottom:0.6rem;
 }
 .card__body { display:block;padding-top:0.8rem;border-top:1px solid var(--line); }
 .card__name {
@@ -941,7 +941,7 @@ body[data-rail-theme="dark"] .rail__node rect { stroke:rgba(var(--on-band-rgb),0
 .modal__desc { margin-top:1rem;max-width:62ch;color:rgba(var(--ink-rgb),0.78);line-height:1.65; }
 .modal__spec { display:grid;gap:0.75rem;margin-top:1.75rem;max-width:62ch; }
 .modal__spec > div { display:flex;justify-content:space-between;gap:1.5rem;padding-top:0.6rem;border-top:1px solid var(--line); }
-.modal__spec dt { font-family:var(--f-mono);font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(var(--ink-rgb),0.55); }
+.modal__spec dt { font-family:var(--f-mono);font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(var(--ink-rgb), 0.78); }
 .modal__spec dd { font-family:var(--f-display);font-size:1rem;font-variation-settings:"opsz" 20;text-align:right; }
 .modal__visit {
   display:inline-flex;margin-top:1.75rem;padding:0.8rem 1.75rem;
@@ -979,8 +979,8 @@ body:not(.has-cursor) { cursor:auto; }
   text-transform:uppercase;padding:0.2rem 0.5rem;border:1px solid currentColor;
 }
 .card__status--live    { color:var(--gold); }
-.card__status--client  { color:rgba(var(--ink-rgb),0.55); }
-.card__status--archive { color:rgba(var(--ink-rgb),0.55); }
+.card__status--client  { color:rgba(var(--ink-rgb), 0.78); }
+.card__status--archive { color:rgba(var(--ink-rgb), 0.78); }
 
 .modal__note {
   margin-top:1.75rem;padding:0.9rem 1.1rem;
