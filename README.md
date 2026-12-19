@@ -5,7 +5,7 @@ Application ID: **DT-2026-3B27K**
 
 | Task | Project | Status | Live |
 |------|---------|--------|------|
-| 1 | Personal Developer Portfolio & Project Showcase | Complete | _add URL_ |
+| 1 | Personal Developer Portfolio & Project Showcase | Complete | [datheon-task-1.netlify.app](https://datheon-task-1.netlify.app/) |
 | 2 | Dynamic Task Manager & Productivity Tracker (CRUD) | Not started | — |
 | 3 | Real-Time Weather Forecast & Climate Telemetry App | Not started | — |
 | 4 | — | Not started | — |
@@ -30,7 +30,7 @@ No build step and no local dependencies.
 | Smooth scrolling navigation | Lenis, driven once from the GSAP ticker |
 | Mobile hamburger menu | `aria-expanded`, Escape to close |
 | Project modal popups | Focus trap, Escape, backdrop dismiss |
-| Live deployment | _add URL_ |
+| Live deployment | [datheon-task-1.netlify.app](https://datheon-task-1.netlify.app/) |
 | Public repo with clean README | This repository |
 
 ### Beyond the brief
