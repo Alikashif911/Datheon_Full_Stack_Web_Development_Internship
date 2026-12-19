@@ -6,7 +6,7 @@ Application ID: **DT-2026-3B27K**
 | Task | Project | Status | Live |
 |------|---------|--------|------|
 | 1 | Personal Developer Portfolio & Project Showcase | Complete | [datheon-task-1.netlify.app](https://datheon-task-1.netlify.app/) |
-| 2 | Dynamic Task Manager & Productivity Tracker (CRUD) | Not started | — |
+| 2 | Dynamic Task Manager & Productivity Tracker (CRUD) | Complete | _add URL_ |
 | 3 | Real-Time Weather Forecast & Climate Telemetry App | Not started | — |
 | 4 | — | Not started | — |
 
@@ -55,6 +55,20 @@ Semantic HTML5 · CSS3 custom properties, Grid, Flexbox · Vanilla JavaScript
 cd task-1-portfolio
 python3 -m http.server 8000
 ```
+
+---
+
+## Task 2 — Daybook, Task Manager & Productivity Tracker
+
+Full task CRUD with categories, due dates, status filters, search and
+drag-to-reorder, persisted to browser `localStorage`. No server, no build step,
+no libraries.
+
+**Folder:** [`task-2-task-manager/`](./task-2-task-manager)
+
+Both the drag-and-drop reordering and the quick search filtering from the
+suggested approach are implemented, not just one. Shares its design tokens with
+Task 1, so the two submissions read as one body of work.
 
 ---
 
