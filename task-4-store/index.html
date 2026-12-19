@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verdant — Catalogue</title>
+<meta name="description" content="A small goods catalogue. Browse, filter, and check out.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>
+  try {
+    var t = localStorage.getItem('verdant-theme');
+    if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches))
+      document.documentElement.setAttribute('data-theme','dark');
+  } catch (e) {}
+</script>
+</head>
+<body id="top">
+<a class="skip" href="#catalogue">Skip to catalogue</a>
+
+<div class="announce">
+  <p>Free shipping on everything over <strong>$75</strong></p>
+</div>
+
+<header class="masthead">
+  <div class="bar">
+    <a class="wordmark" href="#top">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true" width="26" height="26">
+        <path d="M16 29V13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M16 14C16 8.5 12 4 6 3c-.6 5.8 2.4 10.6 10 11z" fill="currentColor" opacity=".55"/>
+        <path d="M16 17c0-5 3.6-9.2 9-10.2.5 5.3-2.2 9.7-9 10.2z" fill="currentColor"/>
+      </svg>
+      <span class="wm-text">Verdant<span class="dot">.</span></span>
+    </a>
+
+    <div class="tools">
+      <div class="search">
+        <label class="sr-only" for="q">Search the catalogue</label>
+        <input id="q" type="search" placeholder="Search&hellip;" autocomplete="off" spellcheck="false">
+      </div>
+
+      <button id="themeBtn" class="icon-btn" type="button" aria-pressed="false" title="Switch theme">
+        <span class="sr-only">Switch between light and dark</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M12 3v2m0 14v2M5.6 5.6l1.4 1.4m10 10 1.4 1.4M3 12h2m14 0h2M5.6 18.4 7 17m10-10 1.4-1.4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="12" cy="12" r="3.6" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+      </button>
+
+      <button id="cartBtn" class="cart-btn" type="button" aria-expanded="false" aria-controls="drawer">
+        <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M3 4h2.2l2 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.57L20.5 8H6.1" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.3" fill="currentColor"/><circle cx="17" cy="20" r="1.3" fill="currentColor"/></svg>
+        <span>Cart</span>
+        <span id="cartCount" class="badge" data-empty="true">0</span>
+      </button>
+    </div>
+  </div>
+
+  <nav class="depts" id="filters" aria-label="Shop by department"></nav>
+</header>
+
+<main>
+  <section class="sband" id="how">
+    <p class="eyebrow" id="bandEyebrow">Four departments — stocked live</p>
+    <h1 class="display">Everyday things, <em>chosen carefully.</em></h1>
+    <p class="lede">From cotton basics to hard drives, the shelves here are filled straight from a live catalogue — so what you see is what is actually in stock.</p>
+    <a class="btn" href="#catalogue">Shop the collection</a>
+  </section>
+
+  <section id="catalogue" aria-labelledby="catHead">
+    <h2 id="catHead" class="sr-only">Catalogue</h2>
+
+    <div class="cat-head">
+      <p id="resultCount" class="count" role="status" aria-live="polite"></p>
+      <label class="sort">
+        <span>Sort</span>
+        <select id="sort">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price, low to high</option>
+          <option value="price-desc">Price, high to low</option>
+          <option value="rating">Best rated</option>
+          <option value="name">A–Z</option>
+        </select>
+      </label>
+    </div>
+
+    <p id="staleNote" class="stale" hidden role="status"></p>
+    <div id="grid" class="grid" aria-busy="true"></div>
+
+    <div id="empty" class="empty" hidden>
+      <p class="empty-t">Nothing matches that.</p>
+      <p class="empty-s">Try a different word, or clear the filters.</p>
+      <button type="button" class="btn ghost" id="clearFilters">Clear filters</button>
+    </div>
+
+    <div id="errorBox" class="errbox" hidden role="alert">
+      <p class="err-t">The catalogue didn&rsquo;t load.</p>
+      <p class="err-s" id="errDetail"></p>
+      <button type="button" class="btn" id="retryBtn">Try again</button>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <svg class="mark" viewBox="0 0 32 32" aria-hidden="true" width="34" height="34">
+    <path d="M16 29V13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <path d="M16 14C16 8.5 12 4 6 3c-.6 5.8 2.4 10.6 10 11z" fill="currentColor" opacity=".55"/>
+    <path d="M16 17c0-5 3.6-9.2 9-10.2.5 5.3-2.2 9.7-9 10.2z" fill="currentColor"/>
+  </svg>
+
+  <p class="foot-word">Verdant<span class="dot">.</span></p>
+  <p class="foot-tag">Everyday things, chosen carefully.</p>
+
+  <div class="foot-rule" aria-hidden="true"></div>
+
+  <nav class="foot-links" aria-label="Departments"><ul id="footDepts"></ul></nav>
+
+  <nav class="foot-links sm" aria-label="About this build">
+    <ul>
+      <li><a href="https://github.com/Alikashif911" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/ali-kashif-5747ab379/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="#how">How this was built</a></li>
+    </ul>
+  </nav>
+
+  <p class="foot-legal">Datheon internship &mdash; Task&nbsp;4 &middot; Muhammad Ali Kashif &middot; <span class="mono">DT-2026-3B27K</span></p>
+</footer>
+
+<!-- Cart drawer -->
+<div id="scrim" class="scrim" hidden></div>
+<aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+  <div class="drawer-head">
+    <h2 id="drawerTitle">Your basket</h2>
+    <button id="closeCart" class="icon-btn" type="button">
+      <span class="sr-only">Close basket</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+
+  <div id="cartItems" class="cart-items"></div>
+
+  <div id="cartEmpty" class="cart-empty">
+    <p class="empty-t">Your basket is empty.</p>
+    <p class="empty-s">Anything you add will wait here, even if you close the tab.</p>
+  </div>
+
+  <div id="summary" class="summary" hidden>
+    <dl>
+      <div><dt>Subtotal</dt><dd id="sSub">&mdash;</dd></div>
+      <div><dt>Tax <span class="hint">(8%)</span></dt><dd id="sTax">&mdash;</dd></div>
+      <div><dt>Shipping</dt><dd id="sShip">&mdash;</dd></div>
+      <div class="total"><dt>Total</dt><dd id="sTotal">&mdash;</dd></div>
+    </dl>
+    <p id="shipNote" class="ship-note"></p>
+    <button id="checkoutBtn" class="btn block" type="button">Checkout</button>
+  </div>
+</aside>
+
+<!-- Checkout modal -->
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="modal-card">
+    <div id="mPay">
+      <h2 id="modalTitle">Confirm your order</h2>
+      <p class="modal-sub">Nothing is really charged — this is a simulated checkout.</p>
+      <dl class="modal-lines" id="mLines"></dl>
+      <div class="modal-actions">
+        <button id="mCancel" class="btn ghost" type="button">Back to basket</button>
+        <button id="mPlace" class="btn" type="button">Place order</button>
+      </div>
+    </div>
+    <div id="mDone" hidden>
+      <div class="tick" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="44" height="44"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 24.5l6.2 6.2L33 19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h2 id="doneTitle">Order placed</h2>
+      <p class="modal-sub">Confirmation <span id="orderNo" class="mono"></span> — a receipt would normally be on its way.</p>
+      <button id="mClose" class="btn block" type="button">Keep browsing</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="script.js"></script>
+</body>
+</html>
