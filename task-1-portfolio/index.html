@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ali Kashif — front-end developer and designer in Islamabad. Cinematic, motion-led interfaces built in vanilla JavaScript, WebGL and GSAP." />
+  <title>Ali Kashif — Interfaces, made cinematic.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    /* Theme before first paint, so the page never flashes the wrong ground. */
+    (function () {
+      try {
+        var saved = localStorage.getItem('ak-theme');
+        var sys = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', saved || sys);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="cursor-dot" id="cDot"></div>
+  <div class="cursor-ring" id="cRing"></div>
+
+  <!-- ============ NAVIGATION ============ -->
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#home" class="nav__brand">
+        <span class="nav__logo">
+          <svg viewBox="0 0 130 130" fill="none" aria-hidden="true">
+            <polygon points="65,8 118,38 118,92 65,122 12,92 12,38" stroke="currentColor" stroke-width="1.2" opacity="0.55"/>
+            <polygon points="65,18 109,44 109,86 65,112 21,86 21,44" stroke="currentColor" stroke-width="0.4" opacity="0.3"/>
+            <text x="65" y="78" text-anchor="middle" font-family="Fraunces" font-size="42" font-style="italic" fill="currentColor" style="font-variation-settings:'opsz' 96,'SOFT' 100;">Ak</text>
+            <line x1="45" y1="94" x2="85" y2="94" stroke="currentColor" stroke-width="0.5" opacity="0.3"/>
+          </svg>
+        </span>
+        <span class="nav__name">Ali Kashif</span>
+      </a>
+
+      <ul class="nav__links" id="navLinks">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#craft">Craft</a></li>
+        <li><a href="#desk">Desk</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav__controls">
+        <button class="theme" id="themeBtn" type="button" aria-pressed="false">
+          <span class="theme__dot" aria-hidden="true"></span>
+          <span class="theme__label" id="themeLabel">Dark</span>
+        </button>
+        <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ SIDE RAIL ============ -->
+  <aside class="rail" id="rail" aria-label="Section navigation">
+    <a href="#work" class="rail__item" data-section="work">
+      <span class="rail__node"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="7" width="18" height="18"/></svg></span>
+      <span class="rail__label">Work</span>
+    </a>
+    <span class="rail__chain"></span>
+    <a href="#about" class="rail__item" data-section="about">
+      <span class="rail__node"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="7" width="18" height="18"/></svg></span>
+      <span class="rail__label">About</span>
+    </a>
+    <span class="rail__chain"></span>
+    <a href="#craft" class="rail__item" data-section="craft">
+      <span class="rail__node"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="7" width="18" height="18"/></svg></span>
+      <span class="rail__label">Craft</span>
+    </a>
+    <span class="rail__chain"></span>
+    <a href="#desk" class="rail__item" data-section="desk">
+      <span class="rail__node"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="7" width="18" height="18"/></svg></span>
+      <span class="rail__label">Desk</span>
+    </a>
+    <span class="rail__chain"></span>
+    <a href="#contact" class="rail__item" data-section="contact">
+      <span class="rail__node"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="7" width="18" height="18"/></svg></span>
+      <span class="rail__label">Contact</span>
+    </a>
+  </aside>
+
+  <!-- ============ HERO ============ -->
+  <header class="hero" id="home">
+    <div class="hero__grid">
+      <div class="hero__content">
+        <h1 class="hero__title" data-gsap="hero">
+          <span class="hero__line">Interfaces,</span>
+          <span class="hero__line"><em>made cinematic.</em></span>
+        </h1>
+        <p class="hero__lede" data-gsap="hero-lede">
+          Front-end developer and designer in Islamabad. I build sites that move with
+          intent — scroll-driven, three-dimensional, and written in vanilla JavaScript
+          with nothing between me and the thing I'm making.
+        </p>
+        <div class="hero__meta" data-gsap="hero-meta">
+          <div class="hero__meta-item">
+            <span class="hero__meta-num">06</span>
+            <span class="hero__meta-label">Projects<br/>Shipped</span>
+          </div>
+          <div class="hero__meta-item">
+            <span class="hero__meta-num">BS</span>
+            <span class="hero__meta-label">Cyber Security,<br/>Undergraduate</span>
+          </div>
+          <div class="hero__meta-item">
+            <span class="hero__meta-num">ISB</span>
+            <span class="hero__meta-label">Islamabad,<br/>Working Globally</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__visual">
+        <!-- Flow field: agents steered by simplex noise, nudged by the cursor.
+             Ink on paper, so it inverts cleanly for dark mode. -->
+        <canvas class="hero__field" id="field" aria-hidden="true"></canvas>
+        <p class="hero__field-note">Live canvas · move your cursor</p>
+      </div>
+    </div>
+
+    <div class="hero__scroll" data-gsap="scroll-hint">
+      <span>Scroll</span>
+      <div class="hero__scroll-line"></div>
+    </div>
+  </header>
+
+  <main id="main">
+
+  <!-- ============ WORK ============ -->
+  <section class="sec sec--work" id="work">
+    <div class="sec__inner">
+      <h2 class="sec__title" data-gsap="reveal">
+        Six selected builds — <em>commercial work</em> and the experiments behind the techniques.
+      </h2>
+      <div class="grid" id="workGrid" data-gsap="reveal"></div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="sec sec--about" id="about">
+    <div class="sec__inner">
+      <div class="about__grid">
+        <div class="about__left" data-gsap="reveal">
+          <h2 class="sec__title sec__title--sm">
+            A designer who <em>went and learned the code</em>,
+            rather than handing it over.
+          </h2>
+          <p>
+            I came to development through design, which is why I care about the
+            half-pixel and the easing curve as much as the architecture. Most of what
+            I build is vanilla JavaScript — no framework in the way — with Three.js
+            and GSAP where motion has to carry meaning rather than decorate.
+          </p>
+          <p>
+            I'm a Cyber Security undergraduate at Muslim Youth University in Islamabad,
+            and I freelance alongside it: portfolios, storefronts and corporate sites
+            for people who want something that doesn't look like everyone else's.
+          </p>
+        </div>
+        <div class="about__right" data-gsap="reveal">
+          <span class="about__eyebrow">At a glance</span>
+          <dl class="about__stack">
+            <div class="about__stack-row"><dt>Studying</dt><dd>BS Cyber Security, MYU</dd></div>
+            <div class="about__stack-row"><dt>Focus</dt><dd>Front-end, motion, WebGL</dd></div>
+            <div class="about__stack-row"><dt>Writes</dt><dd>Vanilla JS, React</dd></div>
+            <div class="about__stack-row"><dt>Working</dt><dd>Freelance &amp; collaborations</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CRAFT ============ -->
+  <section class="sec sec--craft" id="craft">
+    <div class="sec__inner">
+      <h2 class="sec__title" data-gsap="reveal">
+        Six things I <em>actually reach for</em> when a brief lands.
+      </h2>
+      <div class="timeline" data-gsap="reveal">
+        <div class="timeline__line"></div>
+
+        <div class="timeline__item">
+          <span class="timeline__dot"></span>
+          <span class="timeline__num">01</span>
+          <h3 class="timeline__name">Vanilla First</h3>
+          <p class="timeline__desc">HTML, CSS and ES6+ with no build step. A framework earns its place or it doesn't come along.</p>
+        </div>
+
+        <div class="timeline__item">
+          <span class="timeline__dot"></span>
+          <span class="timeline__num">02</span>
+          <h3 class="timeline__name">Motion With Meaning</h3>
+          <p class="timeline__desc">GSAP and Lenis for scroll choreography. Movement that shows what changed, not movement for its own sake.</p>
+        </div>
+
+        <div class="timeline__item">
+          <span class="timeline__dot"></span>
+          <span class="timeline__num">03</span>
+          <h3 class="timeline__name">Real-Time Graphics</h3>
+          <p class="timeline__desc">Three.js, PixiJS and raw canvas. Particle fields, flow fields, WebGL scenes choreographed to scroll position.</p>
+        </div>
+
+        <div class="timeline__item">
+          <span class="timeline__dot"></span>
+          <span class="timeline__num">04</span>
+          <h3 class="timeline__name">Design Systems</h3>
+          <p class="timeline__desc">Tokens, type scales and spacing decided once, then held. The reason a site stays coherent at version nine.</p>
+        </div>
+
+        <div class="timeline__item">
+          <span class="timeline__dot"></span>
+          <span class="timeline__num">05</span>
+          <h3 class="timeline__name">Commerce</h3>
+          <p class="timeline__desc">Shopify themes and custom storefronts — product pages, collections and checkout flows that survive a real mobile shopper.</p>
+        </div>
+
+        <div class="timeline__item">
+          <span class="timeline__dot"></span>
+          <span class="timeline__num">06</span>
+          <h3 class="timeline__name">Security Literate</h3>
+          <p class="timeline__desc">A cyber security degree means I read what I ship — dependencies, third-party scripts, and what a form actually does with input. I've built the other side too: an encrypted Android vault with biometric authentication.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DESK ============ -->
+  <section class="sec sec--desk" id="desk">
+    <div class="sec__inner">
+      <div class="practice__grid" data-gsap="reveal">
+        <div class="practice__col">
+          <span class="practice__eyebrow">At the desk</span>
+          <dl class="desk">
+            <div class="desk__row"><dt>Format</dt><dd>Solo build or with your team</dd></div>
+            <div class="desk__row"><dt>Mode</dt><dd>Remote, working globally</dd></div>
+            <div class="desk__row"><dt>Stack</dt><dd>Vanilla, React, Shopify</dd></div>
+            <div class="desk__row"><dt>Local time</dt><dd id="localTime">— PKT</dd></div>
+            <div class="desk__row"><dt>Status</dt><dd><span class="desk__dot"></span>Open to work</dd></div>
+          </dl>
+        </div>
+
+        <div class="practice__col">
+          <span class="practice__eyebrow">Ali Kashif</span>
+          <p class="practice__quote">
+            Most of the decisions happen before the first commit — the type scale,
+            the motion grammar, and what the page is <em>actually for</em>.
+          </p>
+          <div class="practice__stats">
+            <div class="practice__stat">
+              <div class="practice__stat-value"><span class="counter" data-count="6">0</span></div>
+              <span class="practice__stat-label">Projects shipped</span>
+            </div>
+            <div class="practice__stat">
+              <div class="practice__stat-value"><span class="counter" data-count="3">0</span></div>
+              <span class="practice__stat-label">Client builds</span>
+            </div>
+            <div class="practice__stat">
+              <div class="practice__stat-value"><span class="counter" data-count="0">0</span><span class="practice__stat-suffix">build steps</span></div>
+              <span class="practice__stat-label">On most of them</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="sec sec--contact" id="contact">
+    <div class="sec__inner">
+      <div class="enroll__grid">
+        <div class="enroll__lead" data-gsap="reveal">
+          <h2 class="sec__title">Tell me what<br/><em>you're building.</em></h2>
+          <p class="enroll__avail">Available for freelance work and collaborations through 2027. Every message is read.</p>
+
+          <div class="enroll__actions">
+            <a href="mailto:tscheinx@gmail.com" class="enroll__email">tscheinx@gmail.com
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+            <a href="assets/Ali-Kashif-CV.pdf" class="enroll__cv" download>Download CV
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v14M5 13l7 7 7-7"/></svg>
+            </a>
+          </div>
+
+          <div class="enroll__socials">
+            <a href="https://github.com/Alikashif911" target="_blank" rel="noopener">GitHub</a>
+            <span>/</span>
+            <a href="https://www.linkedin.com/in/ali-kashif-5747ab379/" target="_blank" rel="noopener">LinkedIn</a>
+            <span>/</span>
+            <a href="https://alikashif911.github.io/portfolio/" target="_blank" rel="noopener">Studio Site</a>
+          </div>
+        </div>
+
+        <form class="enroll__form" id="contactForm" data-gsap="reveal" novalidate
+              action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <div class="field">
+            <label for="fname">Your name <span class="req">*</span></label>
+            <input type="text" id="fname" name="name" required placeholder="Who's writing" />
+          </div>
+          <div class="field">
+            <label for="email">Email <span class="req">*</span></label>
+            <input type="email" id="email" name="email" required placeholder="So I can reply" />
+          </div>
+          <div class="field">
+            <label for="message">Message <span class="req">*</span></label>
+            <textarea id="message" name="message" rows="4" required placeholder="Scope, timeline, anything I should know."></textarea>
+          </div>
+          <button type="submit" class="btn--outline" id="submitBtn">
+            <span class="btn__text">Send message</span>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__bond">
+        <span class="footer__sig-name">Ali Kashif</span>
+        <div class="footer__bond-line">
+          <span class="footer__bond-dot" style="left: 20%;"></span>
+          <span class="footer__bond-dot" style="left: 45%;"></span>
+          <span class="footer__bond-dot" style="left: 70%;"></span>
+          <span class="footer__bond-dot footer__bond-dot--filled" style="left: 95%;"></span>
+        </div>
+      </div>
+      <div class="footer__row">
+        <div class="footer__nav">
+          <a href="#work">Work</a>
+          <a href="#about">About</a>
+          <a href="#craft">Craft</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer__links">
+          <a href="mailto:tscheinx@gmail.com">tscheinx@gmail.com</a>
+          <span>/</span>
+          <a href="https://github.com/Alikashif911" target="_blank" rel="noopener" class="footer__accent">GitHub</a>
+          <span>/</span>
+          <a href="assets/Ali-Kashif-CV.pdf" download class="footer__accent">CV</a>
+          <span>/</span>
+          <span class="footer__muted">Islamabad, PK</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ PROJECT MODAL ============ -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal__scrim" data-close></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal__close" id="modalClose" type="button">
+        <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+      </button>
+      <p class="modal__kind" id="modalKind"></p>
+      <h2 class="modal__title" id="modalTitle"></h2>
+      <p class="modal__desc" id="modalDesc"></p>
+      <dl class="modal__spec">
+        <div><dt>Built with</dt><dd id="modalStack"></dd></div>
+        <div><dt>Role</dt><dd id="modalRole"></dd></div>
+      </dl>
+      <p class="modal__note" id="modalNote" hidden></p>
+      <a class="modal__visit" id="modalVisit" href="about:blank" target="_blank" rel="noopener" hidden>Visit site</a>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
